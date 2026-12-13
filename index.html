@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>رواية من قاع الهاوية | بقلم BAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<style>
+:root{--bg:#0b0c10;--surface:#14161f;--surface2:#1d202d;--text:#e8eaed;--muted:#9aa0a6;--accent:#d4af37;--accent2:#8a2be2;--danger:#e53935;--success:#43a047;--border:#2a2e3f}
+body.light{--bg:#f4f5f7;--surface:#fff;--surface2:#eef0f4;--text:#1a1c23;--muted:#5f6368;--accent:#b8860b;--accent2:#6a1b9a;--border:#dcdce2}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none!important;-moz-user-select:none!important;-ms-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+input,textarea{-webkit-user-select:text!important;-moz-user-select:text!important;-ms-user-select:text!important;user-select:text!important}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+body.capture-blocked .box{opacity:0!important;visibility:hidden!important}
+#curtain{display:none;position:fixed;inset:0;background:#000;color:#d4af37;z-index:99999;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+@media print{body{display:none!important}}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 20px;position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.logo{font-size:1.3rem;font-weight:900;color:var(--accent);cursor:pointer}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{background:var(--surface2);color:var(--text);border:1px solid var(--border);padding:8px 12px;border-radius:8px;font-family:'Cairo',sans-serif;font-weight:600;cursor:pointer;font-size:.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.btn-p{background:var(--accent);color:#000;border:none;font-weight:700}
+.btn-d{background:var(--danger);color:#fff;border:none}
+.btn-s{background:var(--success);color:#fff;border:none}
+.btn-u{background:var(--accent2);color:#fff;border:none}
+.box{max-width:900px;margin:20px auto;padding:0 15px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px}
+.hero{display:flex;gap:18px;flex-wrap:wrap}
+.cover{width:170px;height:250px;border-radius:10px;object-fit:cover;border:2px solid var(--accent);background:linear-gradient(135deg,#1a0b2e,#090a0f);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--accent);font-weight:900}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.75rem;font-weight:700;background:rgba(212,175,55,.15);color:var(--accent);margin:0 0 6px 5px}
+.tabs{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:10px}
+.tab.active{background:var(--accent);color:#000}
+.chap{display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--surface2);border-radius:8px;margin-bottom:8px;cursor:pointer}
+.content{font-family:'Amiri',serif;font-size:1.35rem;line-height:2.1;white-space:pre-wrap;padding:15px 5px}
+.wc{font-size:.85rem;color:var(--accent);background:var(--surface2);padding:5px 10px;border-radius:6px;display:inline-block;margin-top:8px}
+input,textarea,select{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:8px;font-family:'Cairo',sans-serif;margin-bottom:10px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.mbox{background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:20px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto}
+.cbox{background:var(--surface2);padding:12px;border-radius:8px;margin-bottom:10px;border-right:3px solid var(--border)}
+.av{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--accent);color:#000;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.r-owner{background:#d4af37;color:#000;padding:2px 8px;border-radius:10px;font-size:.75rem;font-weight:900}
+.r-co{background:#e91e63;color:#fff;padding:2px 8px;border-radius:10px;font-size:.75rem}
+.r-mod{background:#2196f3;color:#fff;padding:2px 8px;border-radius:10px;font-size:.75rem}
+.r-vip{background:#9c27b0;color:#fff;padding:2px 8px;border-radius:10px;font-size:.75rem}
+.rep{margin:8px 20px 0 0;padding-right:10px;border-right:2px solid var(--accent);font-size:.9rem}
+.hide{display:none!important}
+</style>
+<script>
+window.modal = function(id, open) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (open) el.classList.add("open");
+  else el.classList.remove("open");
+};
+
+window.theme = function() {
+  document.body.classList.toggle("light");
+  var btn = document.getElementById("tBtn");
+  if (btn) btn.innerText = document.body.classList.contains("light") ? "🌙 داكن" : "☀️ فاتح";
+};
+
+window.view = function(v) {
+  ["home", "reader", "studio"].forEach(function(x) {
+    var sec = document.getElementById("v-" + x);
+    if (sec) sec.classList.add("hide");
+  });
+  var target = document.getElementById("v-" + v);
+  if (target) target.classList.remove("hide");
+  if (v === "studio" && typeof window.loadAdmin === "function") window.loadAdmin();
+};
+
+window.stab = function(t) {
+  ["chaps", "set", "mem", "fil", "rep", "doc"].forEach(function(x) {
+    var sec = document.getElementById("st-" + x);
+    if (sec) sec.classList.add("hide");
+  });
+  var target = document.getElementById("st-" + t);
+  if (target) target.classList.remove("hide");
+};
+
+window.dismissCurtain = function() {
+  var c = document.getElementById("curtain");
+  if (c) c.style.display = "none";
+  document.body.classList.remove("capture-blocked");
+};
+</script>
+</head>
+<body oncontextmenu="return false" oncopy="return false" oncut="return false" ondragstart="return false" onselectstart="return false">
+<div id="curtain"><h2>⚠️ محتوى محمي بحقوق النشر</h2><p>يُمنع نسخ أو تصوير محتوى رواية من قاع الهاوية.</p><button class="btn-p" style="margin-top:15px" onclick="dismissCurtain()">العودة للقراءة</button></div>
+<header>
+  <div class="logo" onclick="view('home')">⚔️ من قاع الهاوية</div>
+  <div class="nav">
+    <button type="button" onclick="theme()" id="tBtn">☀️ فاتح</button>
+    <button type="button" onclick="modal('cModal',1)">📞 تواصل معنا</button>
+    <button type="button" id="sBtn" class="btn-p hide" onclick="view('studio')">✍️ استوديو الكاتب</button>
+    <button type="button" id="lBtn" class="btn-u" onclick="modal('aModal',1)">👤 دخول</button>
+    <button type="button" id="oBtn" class="btn-d hide" onclick="out()">خروج</button>
+  </div>
+</header>
+
+<div class="box">
+  <div id="v-home">
+    <div class="card hero">
+      <img id="cov" class="cover hide" alt="غلاف">
+      <div id="fcov" class="cover">من قاع الهاوية<br>⚔️</div>
+      <div style="flex:1;min-width:240px">
+        <h1 style="color:var(--accent)">من قاع الهاوية</h1>
+        <p style="color:var(--muted);font-weight:700;margin-bottom:8px">بقلم: BAL</p>
+        <div id="tags"><span class="badge">خيال مظلم</span><span class="badge">فانتازيا سحرية</span><span class="badge">مغامرات</span><span class="badge">انتقام</span></div>
+        <p id="syn" style="margin:10px 0;font-size:.95rem">على كوكب "أثيريا"، حيث تحتكر النخبة الحاكمة وأبراج السماء السبعة نقاء الطاقة والحياة، يُحكم على العامة بالاختناق في المنخفضات الملوثة. يقف العبقري الشاب "فاليريان فالكور" على أعتاب اختراع ثوري يكسر هذا الاحتكار، لكن طموحه العلمي يصطدم بأبشع خيانة من أقرب الناس إليه؛ ليُجرد من اسمه ويُلقى حياً في مستعمرة "المهد المكسور" المحاصرة بوحوش الهاوية.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button type="button" id="fBtn" class="btn-p" onclick="follow()">🔔 متابعة الرواية</button>
+          <a href="https://www.mediafire.com/file/8jwgq785jd6xyv7/app-release.apk/file" target="_blank" rel="noopener noreferrer" class="btn btn-s">⬇️ تحميل التطبيق APK</a>
+          <a href="https://drive.google.com/file/d/1yJxF4Az-QcStWjUQmkjeql-C0O1Aa5Tz/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn">☁️ تحميل (Drive)</a>
+          <a id="comBtn" href="#" target="_blank" class="btn btn-u hide">🌐 انضمام لمجتمع الرواية</a>
+          <button type="button" id="filBtn" class="hide" onclick="reqFiller()">✨ إنشاء فصل فيلر</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tabs">
+        <button type="button" class="tab active" id="tm" onclick="ctab('main')">📖 الفصول الأساسية</button>
+        <button type="button" class="tab" id="tf" onclick="ctab('filler')">🌟 فصول الفيلر</button>
+      </div>
+      <div id="clist">جاري التحميل...</div>
+    </div>
+  </div>
+
+  <div id="v-reader" class="hide">
+    <div class="card">
+      <button type="button" onclick="view('home')" style="margin-bottom:10px">⬅️ الفصول</button>
+      <h2 id="rTitle" style="color:var(--accent)"></h2>
+      <div id="rBody" class="content"></div>
+      <div class="wc" id="rWc">0 كلمة</div>
+      <div style="display:flex;justify-content:space-between;margin-top:15px">
+        <button type="button" onclick="navChap(-1)">⏮️ السابق</button>
+        <button type="button" onclick="navChap(1)">التالي ⏭️</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>💬 التعليقات</h3>
+      <div id="appNote" class="hide" style="background:rgba(229,57,53,.15);border:1px solid var(--danger);padding:12px;border-radius:8px;text-align:center;margin:10px 0">
+        <p style="margin-bottom:8px">⚠️ للتعليق يجب تثبيت التطبيق الخاص بالموقع!</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <a href="https://www.mediafire.com/file/8jwgq785jd6xyv7/app-release.apk/file" target="_blank" rel="noopener noreferrer" class="btn btn-s">⬇️ تحميل التطبيق APK</a>
+          <a href="https://drive.google.com/file/d/1yJxF4Az-QcStWjUQmkjeql-C0O1Aa5Tz/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn">☁️ رابط Drive</a>
+        </div>
+      </div>
+      <div id="cArea" class="hide"><textarea id="cTxt" rows="3" placeholder="اكتب تعليقك..."></textarea><button type="button" class="btn-p" onclick="postC()">إرسال</button></div>
+      <div id="cList" style="margin-top:15px"></div>
+    </div>
+  </div>
+
+  <div id="v-studio" class="hide">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px"><h2 style="color:var(--accent)">✍️ استوديو الكاتب</h2><button type="button" onclick="view('home')">رجوع</button></div>
+      <div class="tabs">
+        <button type="button" class="tab active" onclick="stab('chaps')">📝 الفصول</button>
+        <button type="button" class="tab oc" onclick="stab('set')">⚙️ الإعدادات والتواصل</button>
+        <button type="button" class="tab oc" onclick="stab('mem')">👥 الأعضاء</button>
+        <button type="button" class="tab oc" onclick="stab('fil')">✨ الفيلر</button>
+        <button type="button" class="tab oc" onclick="stab('rep')">🚨 البلاغات والرسائل</button>
+        <button type="button" class="tab oc" onclick="stab('doc')">📁 ملف DOCX</button>
+      </div>
+      <div id="st-chaps">
+        <input type="hidden" id="eId">
+        <select id="cType"><option value="main">فصل أساسي</option><option value="filler" class="oc">فصل فيلر (نشر مباشر)</option></select>
+        <input id="cTit" placeholder="عنوان الفصل">
+        <textarea id="cCon" rows="8" placeholder="نص الفصل..." oninput="document.getElementById('sWc').innerText=wc(this.value)+' كلمة'"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div class="wc" id="sWc">0 كلمة</div>
+          <div><button type="button" class="btn-p" onclick="saveChap()">💾 حفظ ونشر</button> <button type="button" onclick="rstChap()">إلغاء</button></div>
+        </div>
+        <div id="sList"></div>
+      </div>
+      <div id="st-set" class="hide">
+        <input id="sCov" placeholder="رابط صورة الغلاف URL">
+        <input id="sTag" placeholder="التصنيفات (مفصولة بفاصلة)">
+        <textarea id="sSyn" rows="3" placeholder="لمحة عن الرواية"></textarea>
+        <input id="sCom" placeholder="رابط المجتمع (واتساب/تليجرام/ديسكورد)">
+        <input id="sPhn" placeholder="رقم الهاتف (مثال: 2010xxxxxxxx)">
+        <input id="sMal" placeholder="بريد التواصل">
+        <button type="button" class="btn-p" onclick="saveSet()">💾 حفظ الإعدادات</button>
+      </div>
+      <div id="st-mem" class="hide">
+        <div id="coBox" style="margin-bottom:14px">
+          <h4 style="margin-bottom:6px">👑 إضافة مساعد مالك</h4>
+          <input id="coMail" placeholder="بريد المساعد">
+          <button type="button" class="btn-u" onclick="addCo()">حفظ</button>
+        </div>
+        <div id="mList"></div>
+      </div>
+      <div id="st-fil" class="hide">
+        <h4 style="margin-bottom:8px">✨ فصول الفيلر المقترحة</h4>
+        <div id="pFil"></div>
+      </div>
+      <div id="st-rep" class="hide">
+        <h4 style="margin-bottom:8px">🚨 البلاغات</h4>
+        <div id="rList" style="margin-bottom:16px"></div>
+        <h4 style="margin-bottom:8px">📩 رسائل التواصل</h4>
+        <div id="msgList"></div>
+      </div>
+      <div id="st-doc" class="hide">
+        <p style="margin-bottom:10px">تصدير الفصول الأساسية إلى ملف Word:</p>
+        <button type="button" class="btn-s" onclick="dlDocx()">⬇️ تحميل ملف الوورد السري (من قاع الهاوية.docx)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="aModal">
+  <div class="mbox">
+    <h3 style="margin-bottom:12px">🔐 دخول الأعضاء</h3>
+    <div id="as1">
+      <input id="aMail" type="email" placeholder="بريدك الإلكتروني">
+      <button type="button" id="otpBtn" class="btn-p" onclick="sendOtp()">إرسال كود التحقق</button>
+    </div>
+    <div id="as2" class="hide">
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:8px">تم إرسال الكود لبريدك (افحص Spam أيضاً)</p>
+      <input id="aCode" placeholder="أدخل الكود المكون من 6 أرقام">
+      <button type="button" class="btn-s" onclick="verOtp()">تأكيد</button>
+    </div>
+    <div id="as3" class="hide">
+      <input id="aName" placeholder="اسمك المستعار">
+      <input id="aFile" type="file" accept="image/*">
+      <button type="button" class="btn-p" onclick="finProf()">دخول</button>
+    </div>
+    <button type="button" style="margin-top:12px" onclick="modal('aModal',0)">إغلاق</button>
+  </div>
+</div>
+
+<div class="modal" id="fModal">
+  <div class="mbox">
+    <h3 style="margin-bottom:12px">✨ اقتراح فصل فيلر</h3>
+    <input id="ufTit" placeholder="عنوان الفصل المقترح">
+    <textarea id="ufCon" rows="6" placeholder="اكتب نص الفصل..."></textarea>
+    <button type="button" class="btn-p" onclick="subFil()">إرسال للمراجعة</button>
+    <button type="button" onclick="modal('fModal',0)">إلغاء</button>
+  </div>
+</div>
+
+<div class="modal" id="cModal">
+  <div class="mbox">
+    <h3 style="margin-bottom:12px">📞 تواصل معنا</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <a id="dCall" href="#" class="btn">📱 مكالمة</a>
+      <a id="dWa" href="#" target="_blank" class="btn btn-s">💬 واتساب</a>
+      <a id="dMail" href="#" class="btn btn-u">✉️ بريد</a>
+    </div>
+    <input id="csName" placeholder="اسمك">
+    <input id="csMail" type="email" placeholder="بريدك">
+    <textarea id="csTxt" rows="4" placeholder="رسالتك..."></textarea>
+    <button type="button" class="btn-p" onclick="sendMsg()">إرسال</button>
+    <button type="button" onclick="modal('cModal',0)">إغلاق</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, query, orderBy, where, arrayUnion } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD6BYh0pTF3FuNPSvWuqEXgN7mzSgyLD1M",
+  authDomain: "min-qa-alhawiya.firebaseapp.com",
+  projectId: "min-qa-alhawiya",
+  storageBucket: "min-qa-alhawiya.firebasestorage.app",
+  messagingSenderId: "965684781271",
+  appId: "1:965684781271:web:375e3542e5b5453a21d092",
+  measurementId: "G-8P1JM76PF7"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const OWNER = "bdallhmajdmn1@gmail.com";
+const SCRIPT = "https://script.google.com/macros/s/AKfycbwUEuqNuSwS6gWhuzPLZdydhCsN7slkTlm6CJiPhaWD0tf2J4SfWx62ysz6QEkxjoRT/exec";
+const APK_URL_PRIMARY = "https://www.mediafire.com/file/8jwgq785jd6xyv7/app-release.apk/file";
+const APK_URL_BACKUP = "https://drive.google.com/file/d/1yJxF4Az-QcStWjUQmkjeql-C0O1Aa5Tz/view?usp=drivesdk";
+const isApp = /wv|Android.*Version\/[\d.]+/i.test(navigator.userAgent) || navigator.userAgent.includes("MinQaAlhawiyaApp") || window.AndroidInterface !== undefined || window.matchMedia("(display-mode: standalone)").matches;
+
+let user = null;
+try { user = JSON.parse(localStorage.getItem("mq_u") || "null"); } catch (_) { user = null; }
+let chaps = [], tab = "main", cIdx = 0, otp = "", pMail = "";
+
+function canBanUsers() {
+  if (!user) return false;
+  return user.email === OWNER || user.role === "owner" || user.role === "coowner";
+}
+
+function canComment() {
+  return Boolean(user && !user.commentBanned);
+}
+
+function blockScreenshot() {
+  navigator.clipboard?.writeText?.("").catch(() => {});
+  document.body.classList.add("capture-blocked");
+  document.getElementById("curtain").style.display = "flex";
+}
+
+document.addEventListener("copy", e => {
+  const tag = (document.activeElement?.tagName || "").toLowerCase();
+  if (tag !== "input" && tag !== "textarea") {
+    e.preventDefault();
+    navigator.clipboard?.writeText?.("").catch(() => {});
+  }
+});
+
+document.addEventListener("cut", e => {
+  const tag = (document.activeElement?.tagName || "").toLowerCase();
+  if (tag !== "input" && tag !== "textarea") {
+    e.preventDefault();
+  }
+});
+
+document.addEventListener("selectstart", e => {
+  const tag = (e.target?.tagName || "").toLowerCase();
+  if (tag !== "input" && tag !== "textarea") {
+    e.preventDefault();
+  }
+});
+
+document.addEventListener("keydown", e => {
+  const key = (e.key || "").toLowerCase();
+  const tag = (document.activeElement?.tagName || "").toLowerCase();
+  const isEditable = tag === "input" || tag === "textarea";
+
+  const isShotCombo =
+    e.key === "PrintScreen" ||
+    key === "printscreen" ||
+    (e.metaKey && e.shiftKey && ["3", "4", "5"].includes(key)) ||
+    (e.ctrlKey && e.shiftKey && ["s", "i", "j", "c"].includes(key));
+
+  if (isShotCombo) {
+    e.preventDefault();
+    blockScreenshot();
+    return;
+  }
+
+  if (e.key === "F12" || ((e.ctrlKey || e.metaKey) && ["s", "u", "p"].includes(key))) {
+    e.preventDefault();
+    return;
+  }
+
+  if (!isEditable && (e.ctrlKey || e.metaKey) && ["c", "x", "a"].includes(key)) {
+    e.preventDefault();
+  }
+});
+
+document.addEventListener("keyup", e => {
+  if (e.key === "PrintScreen" || (e.key || "").toLowerCase() === "printscreen") {
+    blockScreenshot();
+  }
+});
+
+window.sendOtp = async () => {
+  const m = document.getElementById("aMail").value.trim().toLowerCase();
+  if (!m.includes("@")) return alert("بريد غير صحيح");
+  const btn = document.getElementById("otpBtn");
+  btn.disabled = true;
+  pMail = m;
+  otp = Math.floor(100000 + Math.random() * 900000).toString();
+  try {
+    await fetch(SCRIPT, { method: "POST", mode: "no-cors", body: JSON.stringify({ email: m, code: otp }) });
+    document.getElementById("as1").classList.add("hide");
+    document.getElementById("as2").classList.remove("hide");
+  } catch (e) {
+    btn.disabled = false;
+    alert("حدث خطأ أثناء إرسال الكود");
+  }
+};
+
+window.verOtp = async () => {
+  if (document.getElementById("aCode").value.trim() !== otp) return alert("كود خطأ");
+  try {
+    const s = await getDoc(doc(db, "users", pMail));
+    if (s.exists() && s.data().name) {
+      if (s.data().banned) return alert("محظور");
+      user = s.data();
+      localStorage.setItem("mq_u", JSON.stringify(user));
+      location.reload();
+      return;
+    }
+  } catch (_) {}
+  document.getElementById("as2").classList.add("hide");
+  document.getElementById("as3").classList.remove("hide");
+};
+
+window.finProf = async () => {
+  const n = document.getElementById("aName").value.trim();
+  if (!n) return alert("اكتب اسمك");
+  let av = "";
+  const f = document.getElementById("aFile").files[0];
+  if (f) {
+    av = await new Promise(r => {
+      const rd = new FileReader();
+      rd.onload = e => {
+        const i = new Image();
+        i.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = 80;
+          c.height = 80;
+          c.getContext("2d").drawImage(i, 0, 0, 80, 80);
+          r(c.toDataURL("image/jpeg", .7));
+        };
+        i.src = e.target.result;
+      };
+      rd.readAsDataURL(f);
+    });
+  }
+  const ref = doc(db, "users", pMail);
+  let exRole = "";
+  try {
+    const ex = await getDoc(ref);
+    if (ex.exists() && ex.data().role) exRole = ex.data().role;
+  } catch (_) {}
+  const rl = pMail === OWNER ? "owner" : (exRole || "member");
+  user = { email: pMail, name: n, avatar: av, role: rl, banned: false, commentBanned: false, following: false, reportedBy: [] };
+  await setDoc(ref, user);
+  localStorage.setItem("mq_u", JSON.stringify(user));
+  location.reload();
+};
+
+window.out = () => {
+  localStorage.removeItem("mq_u");
+  location.reload();
+};
+
+async function loadChaps() {
+  const s = await getDocs(query(collection(db, "chapters"), orderBy("order", "asc")));
+  chaps = s.docs.map(d => ({ id: d.id, ...d.data() }));
+  const f = chaps.filter(c => c.type === tab && c.approved !== false);
+  document.getElementById("clist").innerHTML = f.map(c =>
+    `<div class="chap" onclick="openC('${c.id}')"><div><strong style="color:var(--accent)">${c.type === 'main' ? 'فصل ' + c.order : 'فيلر'}:</strong> ${c.title}</div><span style="font-size:.8rem;color:var(--muted)">${wc(c.content)} كلمة</span></div>`
+  ).join("") || "لا توجد فصول";
+
+  document.getElementById("sList").innerHTML = chaps.map(c =>
+    `<div class="chap"><span>[${c.type === 'main' ? c.order : 'فيلر'}] ${c.title}</span><div><button type="button" onclick="edC('${c.id}')">✏️</button>${user && user.role !== 'mod' ? `<button type="button" class="btn-d" onclick="dlC('${c.id}')">🗑️</button>` : ''}</div></div>`
+  ).join("");
+}
+
+window.ctab = t => {
+  tab = t;
+  document.getElementById("tm").classList.toggle("active", t === "main");
+  document.getElementById("tf").classList.toggle("active", t === "filler");
+  loadChaps();
+};
+
+window.openC = id => {
+  if (!user) { alert("🔒 للأعضاء فقط!"); modal("aModal", 1); return; }
+  const f = chaps.filter(c => c.type === tab && c.approved !== false);
+  cIdx = f.findIndex(c => c.id === id);
+  const c = f[cIdx];
+  if (!c) return;
+  document.getElementById("rTitle").innerText = c.title;
+  document.getElementById("rBody").innerText = c.content;
+  document.getElementById("rWc").innerText = wc(c.content) + " كلمة";
+  if (isApp || user) {
+    document.getElementById("appNote").classList.add("hide");
+    if (user.commentBanned) {
+      document.getElementById("cArea").innerHTML = "<p style='color:var(--danger);font-weight:700'>ممنوع من التعليق</p>";
+    }
+    document.getElementById("cArea").classList.remove("hide");
+  } else {
+    document.getElementById("appNote").classList.remove("hide");
+    document.getElementById("cArea").classList.add("hide");
+  }
+  view("reader");
+  window.scrollTo(0, 0);
+  loadCom(c.id);
+};
+
+window.navChap = d => {
+  const f = chaps.filter(c => c.type === tab && c.approved !== false);
+  if (cIdx + d >= 0 && cIdx + d < f.length) openC(f[cIdx + d].id);
+  else alert("لا يوجد فصل آخر");
+};
+
+async function loadCom(cid) {
+  const s = await getDocs(query(collection(db, "comments"), where("chapId", "==", cid)));
+  const cm = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.createdAt - b.createdAt);
+  document.getElementById("cList").innerHTML = cm.map(c => {
+    const b = c.userRole === "owner" ? `<span class="r-owner">مالك الموقع والإدارة 👑</span>`
+      : c.userRole === "coowner" ? `<span class="r-co">المساعد 🛡️</span>`
+      : c.userRole === "mod" ? `<span class="r-mod">مشرف ⚔️</span>`
+      : c.userRole === "vip" ? `<span class="r-vip">VIP 💎</span>` : "";
+    const del = user && (["owner", "coowner"].includes(user.role) || c.userEmail === user.email);
+    const avHtml = c.userAvatar ? `<img class="av" src="${c.userAvatar}" alt="">` : `<span class="av">${(c.userName || "?")[0]}</span>`;
+    return `<div class="cbox">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">${avHtml}<strong>${c.userName}</strong>${b}</div>
+      <p>${c.text}</p>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        ${canComment() ? `<button type="button" onclick="repC('${c.id}')">↩️ رد</button>` : ""}
+        ${c.userEmail !== OWNER ? `<button type="button" onclick="repU('${c.id}','${c.userEmail}')">🚨 إبلاغ</button>` : ""}
+        ${del ? `<button type="button" class="btn-d" onclick="delC('${c.id}')">حذف</button>` : ""}
+      </div>
+      ${(c.replies || []).map(r => `<div class="rep"><strong>${r.userName}:</strong> ${r.text}</div>`).join("")}
+    </div>`;
+  }).join("") || "لا توجد تعليقات";
+}
+
+window.postC = async () => {
+  if (!canComment()) return alert("غير مسموح بالتعليق");
+  const t = document.getElementById("cTxt").value.trim();
+  if (!t) return;
+  const c = chaps.filter(x => x.type === tab && x.approved !== false)[cIdx];
+  await addDoc(collection(db, "comments"), { chapId: c.id, userEmail: user.email, userName: user.name, userAvatar: user.avatar || "", userRole: user.role || "member", text: t, replies: [], createdAt: Date.now() });
+  document.getElementById("cTxt").value = "";
+  loadCom(c.id);
+};
+
+window.repC = async id => {
+  if (!canComment()) return alert("غير مسموح بالرد");
+  const t = prompt("الرد:");
+  if (!t) return;
+  await updateDoc(doc(db, "comments", id), { replies: arrayUnion({ userName: user.name, text: t }) });
+  loadCom(chaps.filter(x => x.type === tab && x.approved !== false)[cIdx].id);
+};
+
+window.repU = async (cid, em) => {
+  if (!user) return alert("سجل دخولك أولاً");
+  if (em === OWNER) return alert("لا يمكن الإبلاغ عن المالك");
+  await addDoc(collection(db, "reports"), { commentId: cid, targetEmail: em, reporterEmail: user.email });
+  alert("تم إرسال البلاغ إلى المالك ومساعده");
+};
+
+window.delC = async id => {
+  await deleteDoc(doc(db, "comments", id));
+  loadCom(chaps.filter(x => x.type === tab && x.approved !== false)[cIdx].id);
+};
+
+window.saveChap = async () => {
+  const id = document.getElementById("eId").value, type = document.getElementById("cType").value, title = document.getElementById("cTit").value.trim(), content = document.getElementById("cCon").value.trim();
+  if (!title || !content) return alert("أكمل البيانات");
+  if (id) await updateDoc(doc(db, "chapters", id), { title, content, type });
+  else await addDoc(collection(db, "chapters"), { title, content, type, order: chaps.filter(c => c.type === type).length + 1, approved: true, createdAt: Date.now() });
+  rstChap();
+  await loadChaps();
+  alert("تم النشر!");
+};
+
+window.edC = id => {
+  const c = chaps.find(x => x.id === id);
+  document.getElementById("eId").value = c.id;
+  document.getElementById("cType").value = c.type;
+  document.getElementById("cTit").value = c.title;
+  document.getElementById("cCon").value = c.content;
+  window.scrollTo(0, 0);
+};
+
+window.dlC = async id => {
+  if (confirm("حذف؟")) { await deleteDoc(doc(db, "chapters", id)); loadChaps(); }
+};
+
+window.rstChap = () => {
+  document.getElementById("eId").value = "";
+  document.getElementById("cTit").value = "";
+  document.getElementById("cCon").value = "";
+};
+
+window.saveSet = async () => {
+  await setDoc(doc(db, "config", "settings"), {
+    coverUrl: document.getElementById("sCov").value,
+    tags: document.getElementById("sTag").value,
+    synopsis: document.getElementById("sSyn").value,
+    communityUrl: document.getElementById("sCom").value,
+    phone: document.getElementById("sPhn").value,
+    contactEmail: document.getElementById("sMal").value
+  });
+  alert("تم الحفظ!");
+  location.reload();
+};
+
+window.loadAdmin = async () => {
+  const allowBan = canBanUsers();
+  const us = await getDocs(collection(db, "users"));
+  document.getElementById("mList").innerHTML = us.docs.map(d => {
+    const u = d.data();
+    if (u.email === OWNER) return "";
+    const banBtns = allowBan
+      ? `<button type="button" onclick="uCBan('${u.email}',${!u.commentBanned})">${u.commentBanned ? 'فك منع التعليق' : 'منع تعليق'}</button><button type="button" class="btn-d" onclick="uBan('${u.email}',${!u.banned})">${u.banned ? 'فك حظر' : 'حظر'}</button>`
+      : "";
+    return `<div class="card" style="background:var(--surface2);padding:10px"><strong>${u.name || ""}</strong> (${u.email}) [${u.role}]<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px"><button type="button" onclick="uRole('${u.email}','vip')">VIP</button><button type="button" onclick="uRole('${u.email}','mod')">مشرف</button><button type="button" onclick="uRole('${u.email}','member')">عضو</button>${banBtns}</div></div>`;
+  }).join("");
+
+  const pf = chaps.filter(c => c.type === "filler" && c.approved === false);
+  document.getElementById("pFil").innerHTML = pf.map(f =>
+    `<div class="card" style="background:var(--surface2)"><h4>${f.title} (${f.authorName})</h4><p>${f.content}</p><button type="button" class="btn-s" onclick="apFil('${f.id}')">موافقة</button> <button type="button" class="btn-d" onclick="dlC('${f.id}')">رفض</button></div>`
+  ).join("") || "لا يوجد";
+
+  const rp = await getDocs(collection(db, "reports"));
+  document.getElementById("rList").innerHTML = rp.docs.map(d => {
+    const r = d.data();
+    const banActions = allowBan
+      ? `<button type="button" onclick="uCBan('${r.targetEmail}',true);dlRep('${d.id}')">منع تعليق</button> <button type="button" class="btn-d" onclick="uBan('${r.targetEmail}',true);dlRep('${d.id}')">حظر</button>`
+      : "";
+    return `<div class="card" style="background:var(--surface2);padding:10px">ضد: ${r.targetEmail} <button type="button" class="btn-d" onclick="delC('${r.commentId}');dlRep('${d.id}')">حذف التعليق</button> ${banActions} <button type="button" onclick="dlRep('${d.id}')">إلغاء</button></div>`;
+  }).join("") || "لا يوجد";
+
+  const ms = await getDocs(collection(db, "messages"));
+  document.getElementById("msgList").innerHTML = ms.docs.map(d => {
+    const m = d.data();
+    return `<div class="card" style="background:var(--surface2);padding:10px"><strong>${m.name}</strong> (${m.email})<p>${m.text}</p></div>`;
+  }).join("") || "لا يوجد";
+};
+
+window.addCo = async () => {
+  if (!user || (user.email !== OWNER && user.role !== "owner")) return alert("متاح للمالك فقط");
+  const m = document.getElementById("coMail").value.trim().toLowerCase();
+  if (m) { await setDoc(doc(db, "users", m), { email: m, role: "coowner" }, { merge: true }); alert("تم!"); loadAdmin(); }
+};
+window.uRole = async (e, r) => { await updateDoc(doc(db, "users", e), { role: r }); loadAdmin(); };
+window.uCBan = async (e, s) => {
+  if (!canBanUsers()) return alert("الحظر متاح للمالك ومساعده فقط");
+  if (e === OWNER) return alert("لا يمكن منع المالك");
+  await updateDoc(doc(db, "users", e), { commentBanned: s });
+  loadAdmin();
+};
+window.uBan = async (e, s) => {
+  if (!canBanUsers()) return alert("الحظر متاح للمالك ومساعده فقط");
+  if (e === OWNER) return alert("لا يمكن حظر المالك");
+  await updateDoc(doc(db, "users", e), { banned: s });
+  loadAdmin();
+};
+window.apFil = async id => { await updateDoc(doc(db, "chapters", id), { approved: true }); await loadChaps(); loadAdmin(); };
+window.dlRep = async id => { await deleteDoc(doc(db, "reports", id)); loadAdmin(); };
+window.reqFiller = () => { if (!user) return alert("سجل دخولك"); modal("fModal", 1); };
+window.subFil = async () => { await addDoc(collection(db, "chapters"), { title: document.getElementById("ufTit").value, content: document.getElementById("ufCon").value, type: "filler", approved: false, authorName: user.name, authorEmail: user.email }); modal("fModal", 0); alert("تم الإرسال للمراجعة"); };
+window.sendMsg = async () => { await addDoc(collection(db, "messages"), { name: document.getElementById("csName").value, email: document.getElementById("csMail").value, text: document.getElementById("csTxt").value }); modal("cModal", 0); alert("تم الإرسال"); };
+window.follow = async () => { if (!user) return alert("سجل دخولك"); const s = !user.following; await updateDoc(doc(db, "users", user.email), { following: s }); user.following = s; localStorage.setItem("mq_u", JSON.stringify(user)); document.getElementById("fBtn").innerText = s ? "✅ متابع" : "🔔 متابعة الرواية"; };
+
+window.dlDocx = async () => {
+  const mc = chaps.filter(c => c.type === "main").sort((a, b) => a.order - b.order);
+  if (!mc.length) return alert("لا توجد فصول");
+  const { Document, Packer, Paragraph, TextRun, HeadingLevel } = docx, ch = [];
+  mc.forEach(c => {
+    ch.push(new Paragraph({ text: c.title, heading: HeadingLevel.HEADING_1, bidirectional: true }));
+    c.content.split("
+").forEach(l => {
+      if (l.trim()) ch.push(new Paragraph({ children: [new TextRun({ text: l.trim(), size: 28 })], bidirectional: true }));
+    });
+  });
+  saveAs(await Packer.toBlob(new Document({ sections: [{ children: ch }] })), "من قاع الهاوية.docx");
+};
+
+const wc = s => s.trim().split(/\s+/).filter(Boolean).length;
+
+async function init() {
+  try {
+    const s = await getDoc(doc(db, "config", "settings"));
+    if (s.exists()) {
+      const d = s.data();
+      if (d.coverUrl) {
+        const cov = document.getElementById("cov");
+        cov.src = d.coverUrl;
+        cov.classList.remove("hide");
+        document.getElementById("fcov").classList.add("hide");
+      }
+      if (d.synopsis) document.getElementById("syn").innerText = d.synopsis;
+      if (d.tags) {
+        document.getElementById("tags").innerHTML = d.tags.split(",").map(t => `<span class="badge">${t.trim()}</span>`).join("");
+      }
+      if (d.communityUrl) {
+        const b = document.getElementById("comBtn");
+        b.href = d.communityUrl;
+        b.classList.remove("hide");
+      }
+      const p = d.phone || "", m = d.contactEmail || OWNER;
+      document.getElementById("dCall").href = p ? `tel:+${p}` : "#";
+      document.getElementById("dWa").href = p ? `https://wa.me/${p}` : "#";
+      document.getElementById("dMail").href = `mailto:${m}`;
+      document.getElementById("sCov").value = d.coverUrl || "";
+      document.getElementById("sTag").value = d.tags || "";
+      document.getElementById("sSyn").value = d.synopsis || "";
+      document.getElementById("sCom").value = d.communityUrl || "";
+      document.getElementById("sPhn").value = p;
+      document.getElementById("sMal").value = m;
+    }
+  } catch (err) {
+    console.error("Settings load error:", err);
+  }
+
+  try {
+    if (user) {
+      const u = await getDoc(doc(db, "users", user.email));
+      if (u.exists()) {
+        user = u.data();
+        localStorage.setItem("mq_u", JSON.stringify(user));
+      }
+      if (user.banned) {
+        alert("حسابك محظور");
+        out();
+        return;
+      }
+      document.getElementById("lBtn").classList.add("hide");
+      document.getElementById("oBtn").classList.remove("hide");
+      if (user.email === OWNER) user.role = "owner";
+      if (["owner", "coowner", "mod"].includes(user.role)) {
+        document.getElementById("sBtn").classList.remove("hide");
+        if (user.role === "mod") document.querySelectorAll(".oc").forEach(e => e.classList.add("hide"));
+        if (user.role !== "owner") document.getElementById("coBox").classList.add("hide");
+      }
+      if (user.email !== OWNER) document.getElementById("filBtn").classList.remove("hide");
+      if (user.following) document.getElementById("fBtn").innerText = "✅ متابع";
+    }
+  } catch (err) {
+    console.error("User load error:", err);
+  }
+
+  try {
+    await loadChaps();
+  } catch (err) {
+    console.error("Chapters load error:", err);
+    document.getElementById("clist").innerText = "لا توجد فصول منشورة حالياً أو تحقق من اتصال الإنترنت.";
+  }
+}
+
+init();
+</script>
+</body>
+</html>
